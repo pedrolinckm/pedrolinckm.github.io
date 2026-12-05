@@ -94,7 +94,11 @@
   &--split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
-    @media (max-width: 700px) { grid-template-columns: minmax(0, 1fr); }
+    // Side by side only when each view has room for its axis labels.
+    @media (max-width: 1150px) {
+      grid-template-columns: minmax(0, 1fr);
+      > .sim__stage:first-child { width: 100%; max-width: 520px; justify-self: center; }
+    }
   }
 }
 
@@ -111,6 +115,9 @@
     width: 100%;
     touch-action: none;
   }
+
+  // Canvases you only tap (not drag) let the page scroll on touch screens.
+  canvas[data-touch="scroll"] { touch-action: pan-y pinch-zoom; }
 }
 
 .sim__caption {

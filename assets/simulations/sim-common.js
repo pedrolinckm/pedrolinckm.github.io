@@ -30,19 +30,22 @@
   }
 
   /* Keeps a canvas sharp on high-DPI screens and sized to its box.
+   * aspect is width / height, or a function of the width that returns it.
    * onResize(widthCss, heightCss) is called after every resize. */
   function fitCanvas(canvas, aspect, onResize) {
     var ctx = canvas.getContext("2d");
     var lastW = -1, lastH = -1;
     function resize() {
       var w = canvas.parentNode.clientWidth;
-      var h = aspect ? Math.round(w / aspect) : canvas.clientHeight;
+      // aspect may be a number or a function of the width (width / height)
+      var a = typeof aspect === "function" ? aspect(w) : aspect;
+      var h = a ? Math.round(w / a) : canvas.clientHeight;
       if (w === lastW && h === lastH) return;
       lastW = w; lastH = h;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      if (aspect) canvas.style.height = h + "px";
+      if (a) canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (onResize) onResize(w, h);
     }

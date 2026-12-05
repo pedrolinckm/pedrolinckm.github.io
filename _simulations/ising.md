@@ -1,7 +1,7 @@
 ---
 title: "Ising model and its phase transition"
 excerpt: "A lattice of magnetic spins that orders spontaneously below a critical temperature. Heat it, cool it, apply a field, and compare with Onsager's exact solution."
-order: 5
+order: 2
 thumbnail: /images/simulations/ising.png
 sim_script: ising.js
 ---
@@ -9,7 +9,7 @@ sim_script: ising.js
 <div class="sim" id="ising">
   <div class="sim__views sim__views--split">
     <div class="sim__stage">
-      <canvas data-role="lattice" aria-label="Lattice of up and down spins"></canvas>
+      <canvas data-role="lattice" data-touch="scroll" aria-label="Lattice of up and down spins"></canvas>
     </div>
     <div class="sim__stage">
       <canvas data-role="plot" aria-label="Magnetization and energy plots"></canvas>

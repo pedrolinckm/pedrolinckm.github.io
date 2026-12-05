@@ -3,31 +3,30 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+redirect_from:
+  - /teaching/calculo-1/
+  - /teaching/calculo-3/
+  - /teaching/elementos-de-fisica/
+  - /teaching/fisica-experimental-1/
+  - /teaching/fisica-experimental-2/
+  - /teaching/fisica-experimental-l1/
+  - /teaching/fisica-experimental-l2/
+  - /teaching/fisica-geral-1/
+  - /teaching/fisica-geral-2/
+  - /teaching/fisica-l1/
+  - /teaching/geometria-analitica-1/
+  - /teaching/laboratorio-fisica-moderna-l2/
 ---
 
 {% include base_path %}
 
-<p>Courses I have taught at the Universidade Federal de Pernambuco, all in Portuguese. Each course page has the slides and lecture notes I wrote for it.</p>
+<p>I taught at the Universidade Federal de Pernambuco as a substitute professor, in the Physics Department from 2024 to December 2026 and in the Mathematics Department from 2020 to 2021, during the pandemic. All courses were taught in Portuguese.</p>
 
-{% assign all_courses = site.teaching | sort: "date" | reverse %}
-{% assign departments = "physics|mathematics" | split: "|" %}
-
-{% for dept in departments %}
-  {% if dept == "physics" %}
-    {% assign dept_courses = all_courses | where: "department", "physics" %}
-    {% assign dept_title = "Physics Department" %}
-    {% assign dept_role = "Substitute professor, 2024 to present" %}
-  {% else %}
-    {% assign dept_courses = all_courses | where: "department", "math" %}
-    {% assign dept_title = "Mathematics Department" %}
-    {% assign dept_role = "Substitute professor, 2020 to 2021 (remote teaching during the pandemic)" %}
-  {% endif %}
-  {% if dept_courses.size == 0 %}{% continue %}{% endif %}
-
-<h2>{{ dept_title }}</h2>
-<p class="teaching-role">{{ dept_role }}</p>
+{% assign courses = site.teaching | sort: "date" | reverse %}
+{% if courses.size > 0 %}
+<h2>Lecture notes</h2>
 <ul class="course-list">
-  {% for c in dept_courses %}
+  {% for c in courses %}
     {%- assign n_files = 0 -%}
     {%- if c.lecture_notes_data -%}{%- assign n_files = site.data[c.lecture_notes_data].size -%}{%- endif -%}
     {%- if c.lecture_notes -%}
@@ -46,15 +45,35 @@ author_profile: true
   </li>
   {% endfor %}
 </ul>
-{% endfor %}
+{% endif %}
+
+{% assign past = site.data.teaching_other.past_courses %}
+{% if past %}
+<h2>Other courses taught</h2>
+<table class="teaching-table">
+  <thead><tr><th>Course</th><th>Department</th><th>Semesters</th></tr></thead>
+  <tbody>
+  {% for c in past %}
+    <tr>
+      <td><span title="{{ c.title_pt }}">{{ c.title }}</span></td>
+      <td>{% if c.department == "math" %}Mathematics{% else %}Physics{% endif %}</td>
+      <td class="teaching-table__when">{{ c.semesters }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
 
 {% if site.data.teaching_other.assistant %}
 <h2>Teaching assistant</h2>
-<ul class="course-list course-list--plain">
+<table class="teaching-table">
+  <thead><tr><th>Course</th><th>Where</th><th>Years</th></tr></thead>
+  <tbody>
   {% for a in site.data.teaching_other.assistant %}
-  <li class="course"><span class="course__name">{{ a.course }}</span><span class="course__pt">{{ a.place }}</span><span class="course__meta">{{ a.years }}</span></li>
+    <tr><td>{{ a.course }}</td><td>{{ a.place }}</td><td class="teaching-table__when">{{ a.years }}</td></tr>
   {% endfor %}
-</ul>
+  </tbody>
+</table>
 {% endif %}
 
 {% if site.data.teaching_other.short_courses %}

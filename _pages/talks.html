@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Talks and presentations"
+title: "Talks and posters"
 permalink: /talks/
 author_profile: true
 ---
@@ -11,6 +11,20 @@ author_profile: true
 
 {% endif %}
 
-{% for post in site.talks reversed %}
+{% assign all_talks = site.talks | sort: "date" | reverse %}
+{% assign posters = all_talks | where: "type", "Poster" %}
+{% assign talks = all_talks | where_exp: "t", "t.type != 'Poster'" %}
+
+{% if talks.size > 0 %}
+<h2>Talks</h2>
+{% for post in talks %}
   {% include archive-single-talk.html %}
 {% endfor %}
+{% endif %}
+
+{% if posters.size > 0 %}
+<h2>Posters</h2>
+{% for post in posters %}
+  {% include archive-single-talk.html %}
+{% endfor %}
+{% endif %}
