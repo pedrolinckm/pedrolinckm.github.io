@@ -18,10 +18,10 @@ Education
 
 Work experience
 ======
-* 2025-Now: Substitute Professor
+* 2024-2026: Substitute Professor (contract ended in December 2026)
   * Physics Department, Universidade Federal de Pernambuco
   
-* 2021: Substitute Professor
+* 2020-2021: Substitute Professor
   * Mathematics Department, Universidade Federal de Pernambuco
   
 Publications
@@ -44,4 +44,7 @@ Teaching
   {% assign teaching_sorted = site.teaching | sort: "date" | reverse %}
   <ul>{% for post in teaching_sorted %}
     {% include archive-single-cv.html %}
+  {% endfor %}
+  {% for c in site.data.teaching_other.past_courses %}
+    <li>{{ c.title }}, {% if c.department == "math" %}Mathematics{% else %}Physics{% endif %} Department, UFPE, {{ c.semesters }}</li>
   {% endfor %}</ul>

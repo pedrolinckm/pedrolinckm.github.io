@@ -22,74 +22,56 @@ Os dados são completados pelo Crossref (autores, revista, volume, resumo) e pel
 - Nada é apagado. Para esconder algo, adicione o título, DOI ou ID do arXiv em `_data/publications_ignore.yml`.
 - Trabalhos "em preparação" continuam manuais: crie o arquivo em `_publications/` com `category: inpreparation`. A extensão precisa ser **`.md`** (com `.txt` a página não abre). Equações no resumo vão entre `$$ ... $$`, e não use `\%` (escreva só `%`).
 
-## Slides e notas de aula (arrastar e soltar)
+## Teaching
 
-Cada disciplina tem uma pasta própria em `lecture-notes/`:
+A página Teaching tem duas partes:
 
-| Disciplina | Pasta |
-|---|---|
-| Física Geral 1 | `lecture-notes/fisica-geral-1/` |
-| Física Geral 2 | `lecture-notes/fisica-geral-2/` |
-| Elementos de Física | `lecture-notes/elementos-de-fisica/` |
-| Física Experimental L2 | `lecture-notes/fisica-experimental-l2/` |
-| Física L1 | `lecture-notes/fisica-l1/` |
-| Física Experimental 1 | `lecture-notes/fisica-experimental-1/` |
-| Física Experimental 2 | `lecture-notes/fisica-experimental-2/` |
-| Física Experimental L1 | `lecture-notes/fisica-experimental-l1/` |
-| Laboratório de Física Moderna L2 | `lecture-notes/laboratorio-fisica-moderna-l2/` |
-| Cálculo 1 | `lecture-notes/calculo-1/` |
-| Geometria Analítica 1 | `lecture-notes/geometria-analitica-1/` |
-| Cálculo 3 | `lecture-notes/calculo-3/` |
-| Cálculo 4 | `lecture-notes/calculus-4/` |
-| Álgebra Linear 1 | `lecture-notes/linear-algebra/` |
+- **Lecture notes**: as disciplinas com PDFs publicados, cada uma com página própria. Hoje são Cálculo 4 (`lecture-notes/calculus-4/`) e Álgebra Linear 1 (`lecture-notes/linear-algebra/`).
+- **Other courses taught**: uma tabela, sem links, com as outras disciplinas. Ela vem de `past_courses` em `_data/teaching_other.yml`; para acrescentar ou corrigir uma disciplina, edite esse arquivo. As monitorias e o minicurso ficam no mesmo arquivo.
 
-Para adicionar slides ou notas:
-
-1. No GitHub (site), abra a pasta da disciplina.
-2. *Add file > Upload files*, arraste os PDFs, *Commit changes*.
-
-Ou, no computador: copie os PDFs para a pasta dentro do repositório e faça commit e push no GitHub Desktop.
-
-Em um ou dois minutos eles aparecem na página da disciplina, e a página Teaching mostra quantos arquivos cada uma tem. O título de cada item é o nome do arquivo e a ordem é por nome, com números comparados como números:
+Para subir notas de uma disciplina que já tem página: no GitHub, abra a pasta dela em `lecture-notes/`, *Add file > Upload files*, arraste os PDFs e *Commit changes*. Em um ou dois minutos eles aparecem na página da disciplina. O título de cada item é o nome do arquivo e a ordem é por nome, com números comparados como números:
 
 | Nome do arquivo | Aparece como |
 |---|---|
 | `Aula 03 - Leis de Newton.pdf` | Aula 03 - Leis de Newton |
-| `Slides 02 - Cinematica.pdf` | Slides 02 - Cinematica |
 | `lista_de_exercicios_1.pdf` | Lista de exercicios 1 |
 
-Dica: comece os nomes com o tipo e um número (`Aula 01`, `Lista 01`, `Slides 01`) para que fiquem agrupados e em ordem.
+Para dar página própria a uma disciplina da tabela (porque agora ela tem PDFs): tire-a de `past_courses`, copie um arquivo de `_teaching/` com um nome novo, ajuste o cabeçalho e suba os PDFs em `lecture-notes/<pasta>/`:
 
-### Disciplina nova
+```yaml
+---
+title: "Quantum Mechanics 1"
+title_pt: "Mecânica Quântica 1"
+collection: teaching
+type: Undergraduate course
+department: physics          # ou math
+venue: Universidade Federal de Pernambuco, Physics Department
+location: Recife, Brazil
+semesters: ['2027.1']
+date: 2027-03-01             # início do semestre mais recente (define a ordem)
+permalink: /teaching/mecanica-quantica-1/
+excerpt: Uma frase sobre a disciplina.
+lecture_notes: mecanica-quantica-1
+---
+```
 
-1. Copie qualquer arquivo de `_teaching/` com um nome novo, por exemplo `_teaching/mecanica-quantica-1.md`, e ajuste o cabeçalho:
-
-   ```yaml
-   ---
-   title: "Quantum Mechanics 1"
-   title_pt: "Mecânica Quântica 1"
-   collection: teaching
-   type: Undergraduate course
-   department: physics          # ou math
-   venue: Universidade Federal de Pernambuco, Physics Department
-   location: Recife, Brazil
-   semesters: ['2027.1']
-   date: 2027-03-01             # início do semestre mais recente (define a ordem)
-   permalink: /teaching/mecanica-quantica-1/
-   excerpt: Uma frase sobre a disciplina.
-   lecture_notes: mecanica-quantica-1
-   ---
-   ```
-
-2. Suba os PDFs em `lecture-notes/mecanica-quantica-1/`.
-
-Se der a mesma disciplina de novo, basta acrescentar o semestre em `semesters` e atualizar `date`.
-
-As monitorias e minicursos ficam em `_data/teaching_other.yml`.
+Os endereços antigos das disciplinas que viraram linhas da tabela redirecionam para /teaching/.
 
 ### Notas antigas nos Releases
 
 As notas de Álgebra Linear e Cálculo 4 continuam nos Releases e estão listadas em `_data/lectures_linear_algebra.yml` e `_data/lectures_calculus_4.yml`. Notas novas desses cursos podem ir direto em `lecture-notes/linear-algebra/` e `lecture-notes/calculus-4/`; elas aparecem depois das antigas.
+
+## Talks and posters
+
+Palestras e pôsteres ficam em `_talks/`. Um arquivo com `type: Poster` aparece na seção Posters; os outros, em Talks.
+
+Toda segunda-feira o workflow **Sincronizar pôsteres do Lattes** (aba *Actions*) abre o seu Currículo Lattes e cria um arquivo em `_talks/` para cada pôster que ainda não está no site. Ele nunca apaga nem reescreve arquivos, então dá para corrigir à vontade o título, o evento ou a data de um pôster criado. Para rodar na hora: *Actions > Sincronizar pôsteres do Lattes > Run workflow*.
+
+O Lattes monta a página com JavaScript e pode mudar ou bloquear robôs. Se o workflow falhar, a execução guarda a página baixada (artefato `lattes-debug`). A alternativa que sempre funciona: no Lattes, exporte o currículo em XML e salve como `_data/lattes/curriculo.xml`; o workflow passa a ler esse arquivo. Para que um pôster não volte, ponha o título em `_data/lattes_ignore.yml`.
+
+## Quantum Recife
+
+A página está escondida (`published: false` em `_pages/quantum-recife.md`) e saiu do menu. Os dados continuam em `_data/quantum_recife.yml`. Para mostrar de novo, apague essa linha e devolva o link em `_data/navigation.yml`.
 
 ## Observação
 

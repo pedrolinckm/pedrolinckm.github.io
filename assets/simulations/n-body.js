@@ -96,7 +96,7 @@
       add(p[0], p[1], -v[0] / 2, -v[1] / 2, 1);
       add(-p[0], -p[1], -v[0] / 2, -v[1] / 2, 1);
       add(0, 0, v[0], v[1], 1);
-      dt = 0.0025; eps = 0.0; viewR = 1.25;
+      dt = 0.005; eps = 0.0; viewR = 1.4;
     },
     solar: function () {
       var M = 1000;
@@ -137,9 +137,10 @@
         }
       }
       var half = Math.max(10, Math.floor((n - 2) / 2));
-      disk(-110, -35, 2.4, 0.4, 1, half);
-      disk(110, 35, -2.4, -0.4, -1, half);
-      dt = 0.01; eps = 1.5; viewR = 210;
+      // bound orbit whose first pericenter (about 50) grazes both disks
+      disk(-90, -30, 1.8, -0.5, 1, half);
+      disk(90, 30, -1.8, 0.5, -1, half);
+      dt = 0.02; eps = 1.5; viewR = 170;
     },
     empty: function () { dt = 0.01; eps = 1; viewR = 150; }
   };
@@ -158,21 +159,22 @@
   }
 
   // ---- drawing -----------------------------------------------------------
-  function radius(mass) {
-    return Math.min(16, 1.3 + 1.9 * Math.cbrt(mass / refMass()));
+  /* Radius on a log scale of the mass relative to the heaviest body:
+   * the heaviest body gets 9 px and every factor of 10 below it costs 1.6 px. */
+  function maxMass() {
+    var mx = 0;
+    for (var i = 0; i < N; i++) if (m[i] > mx) mx = m[i];
+    return mx || 1;
   }
-  var _ref = 1, _refN = -1;
-  function refMass() {
-    if (_refN === N) return _ref;
-    var arr = Array.prototype.slice.call(m, 0, N).sort(function (a, b) { return a - b; });
-    _ref = arr.length ? Math.max(arr[Math.floor(arr.length / 2)], 1e-9) : 1;
-    _refN = N;
-    return _ref;
+  var _maxM = 1;
+  function radius(mass) {
+    var r = 9 + 1.6 * Math.log10(Math.max(mass, 1e-12) / _maxM);
+    return Math.max(1.6, Math.min(9, r));
   }
 
   function colorOf(i) {
     if (N <= BODY_COLORS.length) return C.dark ? lighten(BODY_COLORS[i]) : BODY_COLORS[i];
-    return m[i] > 20 * refMass() ? (C.dark ? "#ffd08a" : "#d9480f") : C.accent;
+    return m[i] > 0.05 * _maxM ? (C.dark ? "#ffd08a" : "#d9480f") : C.accent;
   }
   function lighten(hex) {
     var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -184,16 +186,17 @@
     if (!W) return;
     var scale = Math.min(W, H) / (2 * viewR);
     var ox = W / 2 - camX * scale, oy = H / 2 + camY * scale;
+    _maxM = Math.max(maxMass(), drag ? newMass : 0);
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, H);
 
     if ($("trails").checked && trailLen > 1) {
-      ctx.lineWidth = 1;
+      ctx.lineWidth = N > 60 ? 1 : 1.5;
       for (var i = 0; i < N; i++) {
         ctx.strokeStyle = colorOf(i);
         var base = i * TRAIL;
         for (var seg = 0; seg < 3; seg++) {
-          ctx.globalAlpha = 0.12 + 0.16 * seg;
+          ctx.globalAlpha = (N > 60 ? 0.1 : 0.2) + (N > 60 ? 0.12 : 0.25) * seg;
           ctx.beginPath();
           var from = Math.floor(seg * (trailLen - 1) / 3), to = Math.floor((seg + 1) * (trailLen - 1) / 3);
           for (var k = from; k <= to; k++) {
@@ -294,11 +297,15 @@
     updateReadout();
   });
   canvas.addEventListener("pointercancel", function () { drag = null; });
+  function zoom(f) { viewR = Math.min(Math.max(viewR * f, 0.2), 5000); draw(); }
+  // Plain scrolling keeps scrolling the page; Ctrl or Cmd + scroll (and trackpad pinch) zooms.
   canvas.addEventListener("wheel", function (ev) {
+    if (!(ev.ctrlKey || ev.metaKey)) return;
     ev.preventDefault();
-    viewR *= Math.exp(ev.deltaY * 0.0012);
-    viewR = Math.min(Math.max(viewR, 0.2), 5000);
+    zoom(Math.exp(ev.deltaY * 0.004));
   }, { passive: false });
+  $("zoom-in").addEventListener("click", function () { zoom(1 / 1.4); });
+  $("zoom-out").addEventListener("click", function () { zoom(1.4); });
 
   function setRunning(on) {
     running = on;
@@ -306,14 +313,21 @@
   }
   $("play").addEventListener("click", function () { setRunning(!running); });
   $("reset").addEventListener("click", reset);
-  $("clear").addEventListener("click", function () { N = 0; t = 0; E0 = 0; trailLen = 0; updateReadout(); });
+  // Clear starts from empty space with its own scale and softening, whatever the preset was.
+  $("clear").addEventListener("click", function () {
+    N = 0; t = 0; E0 = 0; trailLen = 0; camX = 0; camY = 0;
+    presets.empty();
+    $("soft").value = eps; $("soft-out").textContent = eps.toFixed(1);
+    updateReadout();
+  });
   $("preset").addEventListener("change", reset);
   S.bindRange($("n"), $("n-out"), null);
   $("n").addEventListener("change", reset);
   S.bindRange($("speed"), $("speed-out"), function (v) { return v + "×"; }, function (v) { steps = v; });
   S.bindRange($("mass"), $("mass-out"), null, function (v) { newMass = v; });
   S.bindRange($("soft"), $("soft-out"), function (v) { return v.toFixed(1); }, function (v) {
-    if (N) { eps = v; accelerations(); E0 = energy(); }
+    eps = v;
+    if (N) { accelerations(); E0 = energy(); }
   });
   $("trails").addEventListener("change", function () { trailLen = 0; });
   S.onThemeChange(function (c) { C = c; draw(); });

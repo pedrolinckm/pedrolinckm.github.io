@@ -135,7 +135,8 @@
 
   var lw = 0, lh = 0, pw = 0, ph = 0;
   var lctx = S.fitCanvas($("lattice"), 1, function (w, hh) { lw = w; lh = hh; drawLattice(); });
-  var pctx = S.fitCanvas($("plot"), 0.9, function (w, hh) { pw = w; ph = hh; drawPlot(); });
+  // square beside the lattice, wider when stacked below it
+  var pctx = S.fitCanvas($("plot"), function (w) { return w > 560 ? 1.7 : 1; }, function (w, hh) { pw = w; ph = hh; drawPlot(); });
 
   function drawLattice() {
     if (!lw || !pix) return;

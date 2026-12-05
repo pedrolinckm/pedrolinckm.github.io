@@ -165,7 +165,24 @@ def clean_text(text: str | None) -> str:
     t = html.unescape(t)
     t = " ".join(t.split())
     t = re.sub(r"^(abstract)[\s.:]+", "", t, flags=re.I)
-    return t.strip()
+    return math_for_kramdown(t.strip())
+
+
+def math_for_kramdown(t: str) -> str:
+    """Writes TeX math the way kramdown and MathJax on this site expect it.
+
+    kramdown only treats $$...$$ as math, and inside it a bare | can start a
+    table and < can start an HTML tag. So $x$ becomes $$x$$, | becomes \\vert,
+    < and > become \\lt and \\gt, and \\% becomes % (see COMO-ATUALIZAR.md).
+    """
+    def fix(m: re.Match) -> str:
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        inner = (inner.replace("\\|", "\\Vert ").replace("|", "\\vert ")
+                 .replace("<", "\\lt ").replace(">", "\\gt "))
+        return "$$" + inner.strip() + "$$"
+
+    t = re.sub(r"\$\$(.+?)\$\$|\$([^$]+?)\$", fix, t)
+    return t.replace("\\%", "%")
 
 
 def slugify(title: str, max_words: int = 8) -> str:

@@ -2,6 +2,9 @@
 layout: single
 title: "Quantum Recife"
 permalink: /quantum-recife/
+# Página escondida: com published: false o Jekyll não gera a página.
+# Para mostrar de novo, apague a linha "published: false" e devolva o link em _data/navigation.yml.
+published: false
 author_profile: true
 ---
 

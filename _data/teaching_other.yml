@@ -1,4 +1,59 @@
-# Outras atividades de ensino (listadas no fim da página Teaching).
+# Dados da página Teaching que não têm página própria.
+#
+# past_courses: disciplinas sem slides ou notas publicados. Aparecem só na
+# tabela "Other courses taught" (e no CV), sem link. Uma disciplina que tenha
+# PDFs para publicar fica em _teaching/ com a sua pasta em lecture-notes/.
+past_courses:
+  - title: "Experimental Physics 1"
+    title_pt: "Física Experimental 1"
+    department: physics
+    semesters: "2026.1, 2026.2"
+  - title: "Experimental Physics L1"
+    title_pt: "Física Experimental L1"
+    department: physics
+    semesters: "2026.2"
+  - title: "Modern Physics Laboratory L2"
+    title_pt: "Laboratório de Física Moderna L2"
+    department: physics
+    semesters: "2026.2"
+  - title: "Experimental Physics 2"
+    title_pt: "Física Experimental 2"
+    department: physics
+    semesters: "2026.1"
+  - title: "Physics L1"
+    title_pt: "Física L1"
+    department: physics
+    semesters: "2025.2"
+  - title: "Elements of Physics"
+    title_pt: "Elementos de Física"
+    department: physics
+    semesters: "2025.1"
+  - title: "Experimental Physics L2"
+    title_pt: "Física Experimental L2"
+    department: physics
+    semesters: "2025.1"
+  - title: "General Physics 1"
+    title_pt: "Física Geral 1"
+    department: physics
+    semesters: "2024.2"
+  - title: "General Physics 2"
+    title_pt: "Física Geral 2"
+    department: physics
+    semesters: "2024.2"
+  - title: "Differential and Integral Calculus 3"
+    title_pt: "Cálculo Diferencial e Integral 3 (MA128)"
+    department: math
+    semesters: "2021.1"
+  - title: "Differential and Integral Calculus 1"
+    title_pt: "Cálculo Diferencial e Integral 1 (MA026)"
+    department: math
+    semesters: "2020.1, 2020.2"
+  - title: "Analytic Geometry 1"
+    title_pt: "Geometria Analítica 1 (MA036)"
+    department: math
+    semesters: "2020.1"
+
+# Monitorias
 assistant:
   - years: "2022, 2024"
     course: "Linear Algebra (graduate level)"
@@ -21,6 +76,7 @@ assistant:
   - years: "2017"
     course: "Calculus 1"
     place: "UFPE"
+
 short_courses:
   - year: "2023"
     title: "Understanding the P = NP problem"

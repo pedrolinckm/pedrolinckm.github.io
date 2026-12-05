@@ -10,7 +10,7 @@ sim_script: n-body.js
   <div class="sim__views">
     <div class="sim__stage">
       <canvas data-role="canvas" aria-label="Animation of bodies moving under gravity"></canvas>
-      <p class="sim__caption">Drag to launch a body (the drag sets its velocity). Scroll to zoom.</p>
+      <p class="sim__caption">Drag to launch a body (the drag sets its velocity). Zoom with the buttons or Ctrl + scroll.</p>
     </div>
   </div>
   <div class="sim__panel">
@@ -18,6 +18,10 @@ sim_script: n-body.js
       <button type="button" class="sim-btn sim-btn--primary" data-role="play">Pause</button>
       <button type="button" class="sim-btn" data-role="reset">Restart</button>
       <button type="button" class="sim-btn" data-role="clear">Clear</button>
+    </div>
+    <div class="sim__buttons">
+      <button type="button" class="sim-btn" data-role="zoom-in" aria-label="Zoom in">Zoom in</button>
+      <button type="button" class="sim-btn" data-role="zoom-out" aria-label="Zoom out">Zoom out</button>
     </div>
     <label class="sim__field">
       <span class="sim__field-head">Initial setup</span>

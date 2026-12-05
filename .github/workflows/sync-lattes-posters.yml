@@ -1,0 +1,69 @@
+name: Sincronizar pôsteres do Lattes
+
+# Procura pôsteres novos no Currículo Lattes e cria os arquivos em _talks/.
+# Roda toda segunda-feira e também pelo botão "Run workflow" na aba Actions.
+# Detalhes e alternativas em scripts/sync_lattes_posters.py.
+
+on:
+  schedule:
+    - cron: "43 9 * * 1"   # segunda-feira, 06:43 no horário de Recife
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para commitar os pôsteres novos
+  pages: write      # para pedir um novo build do site
+
+concurrency:
+  group: sync-lattes-posters
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      LATTES_ID: "9941863744577525"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Sincronizar
+        run: python scripts/sync_lattes_posters.py
+
+      - name: Guardar a página baixada (se falhar)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lattes-debug
+          path: |
+            lattes-debug.html
+            lattes-debug.png
+          if-no-files-found: ignore
+
+      - name: Commitar mudanças
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain _talks)" ]; then
+            echo "Nenhum pôster novo."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _talks
+          git commit -m "Adiciona pôsteres do Lattes"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Reconstruir o site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "O GitHub Pages vai reconstruir pelo próprio push."
